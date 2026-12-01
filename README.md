@@ -71,4 +71,8 @@ spoke=B link=LINK-B port=3131 client=10.222.1.4 method=CONNECT result=TCP_DENIED
 
 The lab used one subscription. It demonstrated VNet-level attribution, not cross-subscription traffic. The policy filters the CONNECT destination hostname, not URL paths inside the TLS tunnel. An endpoint connection identifies neither a user nor a process.
 
+## Scale limits
+
+The [published limits](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#private-link-limits) are **1,000 private endpoints per PLS, 8 PLSs per Standard Load Balancer, and 8 NAT IPs per PLS**. Explicit visibility and auto-approval each allow 100 subscriptions per list. The endpoint count is an attachment limit, not a throughput guarantee. Size each proxy deployment for peak concurrent flows, connection churn, and failover headroom.
+
 References: [Azure Private Link service and PROXY v2](https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview#getting-connection-information-using-tcp-proxy-v2), [HAProxy PROXY protocol TLVs](https://www.haproxy.com/documentation/haproxy-configuration-tutorials/proxying-essentials/client-ip-preservation/enable-proxy-protocol/#receive-tlv-fields), and [Squid listener options](https://www.squid-cache.org/Versions/v6/cfgman/http_port.html).
